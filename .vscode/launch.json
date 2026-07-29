@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Jalankan via Server (http://localhost:8080)",
+            "url": "http://localhost:8080/home.html",
+            "webRoot": "${workspaceFolder}",
+            "preLaunchTask": "start-server"
+        }
+    ]
+}

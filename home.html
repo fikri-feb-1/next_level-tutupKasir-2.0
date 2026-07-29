@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="stylesheet" href="home.css" />
+    <title>Kasir - Laporan Harian</title>
+  </head>
+  <body>
+    <div class="container">
+      <header class="page-header">
+        <div class="page-header-info">
+          <div>
+            <h1 class="page-header-title">Laporan Kasir</h1>
+            <p class="page-header-outlet" id="headerOutletName">—</p>
+          </div>
+          <button class="settings-btn" type="button" onclick="openOutletSettings()" aria-label="Konfigurasi outlet" title="Konfigurasi outlet">⚙</button>
+        </div>
+      </header>
+      <!-- PENGELUARAN -->
+      <div class="card">
+        <div class="pengeluaran-header">
+          <h2>📋 Pengeluaran</h2>
+          <button class="tambah-btn" onclick="tambahPengeluaran()">+ Tambah</button>
+        </div>
+        <div id="pengeluaranList">
+          <div class="pengeluaran-empty">
+            📦 Belum ada pengeluaran. Klik tombol "Tambah" untuk menambahkan item.
+          </div>
+        </div>
+        <div class="total-pengeluaran">
+          <strong>Total Pengeluaran:</strong>
+          <span id="totalPengeluaran">0</span>
+        </div>
+      </div>
+
+      <!-- LAPORAN HARIAN & SALES -->
+      <div class="card">
+        <h2>📊 Data Penjualan</h2>
+        <div class="laporan-harian">
+          <div class="yesterday-input">
+            <h3 style="margin-bottom: 12px; font-size: 1rem">Data Sebelumnya</h3>
+            <div class="yesterday-input-group">
+              <label>Total Sales Bulanan (sebelumnya)</label>
+              <input id="totalSalesLama" placeholder="0" type="text" class="rupiah" oninput="formatRupiahInput(this)" />
+            </div>
+            <div class="yesterday-input-group">
+              <label>Total CU Bulanan (sebelumnya)</label>
+              <input id="totalCULama" placeholder="0" type="text" class="rupiah" oninput="formatRupiahInput(this)" />
+            </div>
+          </div>
+          <div class="today-input">
+            <h3 style="margin-bottom: 12px; font-size: 1rem">Data Hari Ini</h3>
+
+            <div class="input-group sales-color">
+              <label>Sales Shift 1</label>
+              <input id="sales1" type="text" class="rupiah" oninput="formatRupiahInput(this)" />
+
+              <label>Sales Shift 2</label>
+              <input id="sales2" type="text" class="rupiah" oninput="formatRupiahInput(this)" />
+            </div>
+
+            <div class="input-group cu-color">
+              <label>CU Shift 1</label>
+              <input id="cu1" type="text" class="rupiah" oninput="formatRupiahInput(this)" />
+
+              <label>CU Shift 2</label>
+              <input id="cu2" type="text" class="rupiah" oninput="formatRupiahInput(this)" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- E-COMMERCE -->
+      <div class="card">
+        <div class="section-heading">
+          <h2>🛒 E-Commerce</h2>
+          <p>Masukkan nilai harian per kanal penjualan.</p>
+        </div>
+        <div class="E-commerce">
+          <div class="input-group shopeefood">
+            <label>ShopeeFood</label>
+            <input id="sf" placeholder="0" type="text" class="rupiah" oninput="formatRupiahInput(this)" />
+          </div>
+          <div class="input-group gofood">
+            <label>GoFood</label>
+            <input id="gf" placeholder="0" type="text" class="rupiah" oninput="formatRupiahInput(this)" />
+          </div>
+          <div class="input-group grabfood-color">
+            <label>Grab</label>
+            <input id="gr" placeholder="0" type="text" class="rupiah" oninput="formatRupiahInput(this)" />
+          </div>
+          <div class="input-group qris-color">
+            <label>QRIS</label>
+            <input id="qris" placeholder="0" type="text" class="rupiah" oninput="formatRupiahInput(this)" />
+          </div>
+          <div class="input-group tiktok-color">
+            <label>TikTok Shop</label>
+            <input id="Tt" placeholder="0" type="text" class="rupiah" oninput="formatRupiahInput(this)" />
+          </div>
+          <div class="input-group qpon-color">
+            <label>Qpon</label>
+            <input id="qpon" placeholder="0" type="text" class="rupiah" oninput="formatRupiahInput(this)" />
+          </div>
+          <div class="input-group transfer-color">
+            <label>Transfer</label>
+            <input id="tf" placeholder="0" type="text" class="rupiah" oninput="formatRupiahInput(this)" />
+          </div>
+        </div>
+      </div>
+
+      <!-- BAGIAN PILIHAN KARYAWAN -->
+      <div class="card">
+        <h2>👥 Tim yang Bertugas</h2>
+        <div class="team-category">
+          <label>Karyawan Tetap</label>
+          <div class="karyawan-container" id="karyawanContainer"></div>
+        </div>
+        <div class="team-category">
+          <label>Karyawan Bantuan</label>
+          <div class="add-bantuan-row">
+            <input id="karyawanBantuanName" type="text" placeholder="Nama karyawan bantuan" />
+            <button type="button" class="add-bantuan-btn" onclick="addKaryawanBantuan()" aria-label="Tambah karyawan bantuan" title="Tambah karyawan bantuan">+</button>
+          </div>
+          <div class="karyawan-container" id="karyawanBantuanList"></div>
+        </div>
+        <div class="info-karyawan">
+          <small>✅ Centang yang bertugas hari ini. Kosongkan yang off.</small>
+        </div>
+      </div>
+
+      <!-- AYAM WASTE & MINUMAN -->
+      <div class="card">
+        <h2>🍗 Ayam Waste & Minuman</h2>
+
+        <div class="waste-minuman-grid">
+          <!-- Ayam Waste -->
+          <div class="waste-group">
+            <label>🐔 Ayam Waste</label>
+            <div class="waste-row">
+              <div class="waste-item">
+                <label class="sub-label">CB</label>
+                <input type="text" id="wasteCB" placeholder="0" class="waste-input" oninput="formatNumberInput(this)" />
+              </div>
+              <div class="waste-item">
+                <label class="sub-label">CK</label>
+                <input type="text" id="wasteCK" placeholder="0" class="waste-input" oninput="formatNumberInput(this)" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Le Mineral -->
+          <div class="minuman-group">
+            <label>💧 Le Mineral Terjual</label>
+            <input type="text" id="leMineral" placeholder="0" class="rupiah" oninput="formatNumberInput(this)" />
+          </div>
+
+          <!-- Teh Pucuk -->
+          <div class="minuman-group">
+            <label>🍵 Teh Pucuk Terjual</label>
+            <input type="text" id="tehPucuk" placeholder="0" class="rupiah" oninput="formatNumberInput(this)" />
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTION BUTTONS -->
+      <button class="generate-btn" onclick="generate()">📄 Generate Laporan</button>
+
+      <!-- HASIL -->
+      <div class="card" style="margin-top: 12px">
+        <h2>📝 Hasil Laporan</h2>
+        <textarea id="result" rows="12" readonly></textarea>
+        <div class="action-buttons">
+          <button class="copy-btn" onclick="copyText()">📋 Copy Laporan</button>
+
+          <button onclick="newDraft()">🗑 New Draft</button>
+        </div>
+      </div>
+    </div>
+
+    <dialog id="outletSettingsDialog" class="settings-dialog">
+      <form id="outletSettingsForm" method="dialog" onsubmit="saveOutletSettings(event)">
+        <!-- Header -->
+        <div class="settings-header">
+          <div class="settings-header-content">
+            <h2>Konfigurasi Outlet</h2>
+            <p class="settings-header-subtitle">Kelola pengaturan outlet dan tim yang bertugas</p>
+          </div>
+          <button class="dialog-icon-btn" type="button" onclick="closeOutletSettings()" aria-label="Tutup konfigurasi" title="Tutup">×</button>
+        </div>
+
+        <!-- Body -->
+        <div class="settings-body">
+          <div class="settings-section">
+            <h3 class="settings-section-title">Informasi Outlet</h3>
+            <div class="settings-fields">
+              <div class="settings-field">
+                <label for="configOutletName">Nama Outlet</label>
+                <input id="configOutletName" name="outletName" type="text" placeholder="Contoh: Geprekin S Parman, Ngawi" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3 class="settings-section-title">Target Penjualan</h3>
+            <div class="settings-fields">
+              <div class="settings-field">
+                <label for="configEstimatedMonthlySales">Estimasi Sales Bulanan</label>
+                <input id="configEstimatedMonthlySales" name="estimatedMonthlySales" type="text" inputmode="numeric" placeholder="0" oninput="formatOutletConfigNumber(this)" />
+              </div>
+              <div class="settings-field">
+                <label for="configDailySalesTarget">Target Sales Harian</label>
+                <input id="configDailySalesTarget" name="dailySalesTarget" type="text" inputmode="numeric" placeholder="0" oninput="formatOutletConfigNumber(this)" />
+              </div>
+              <div class="settings-field">
+                <label for="configMonthlySalesTarget">Target Sales Bulanan</label>
+                <input id="configMonthlySalesTarget" name="monthlySalesTarget" type="text" inputmode="numeric" placeholder="0" oninput="formatOutletConfigNumber(this)" />
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3 class="settings-section-title">Tim Outlet</h3>
+            <div class="settings-fields">
+              <div class="settings-field">
+                <label for="configPermanentEmployees">Daftar Karyawan Tetap</label>
+                <textarea id="configPermanentEmployees" name="permanentEmployees" rows="6" placeholder="Satu nama per baris&#10;Contoh:&#10;Esa&#10;Fikri" required></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="settings-footer">
+          <div class="settings-actions" id="unlockSettingsContainer" hidden>
+            <button id="unlockSettingsButton" type="button" onclick="unlockOutletSettings()">Buka Pengaturan</button>
+          </div>
+          <div class="settings-actions" id="settingsEditActions">
+            <button class="secondary-btn" type="button" onclick="restoreDefaultOutletSettings()">Pulihkan Awal</button>
+            <button type="submit">Simpan</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <button
+      class="template-fab"
+      type="button"
+      onclick="openTemplateManager()"
+      aria-label="Kelola template outlet"
+      title="Template Outlet"
+    >
+      📋
+    </button>
+
+    <dialog id="templateManagerDialog" class="settings-dialog template-manager-dialog">
+      <form id="templateForm">
+        <input id="templateId" name="templateId" type="hidden" value="" />
+        
+        <!-- Header -->
+        <div class="settings-header">
+          <div class="settings-header-content">
+            <h2 id="templateFormTitle">Kelola Template</h2>
+            <p class="settings-header-subtitle">Buat dan kelola template untuk berbagai outlet</p>
+          </div>
+          <button class="dialog-icon-btn" type="button" onclick="closeTemplateManager()" aria-label="Tutup template manager" title="Tutup">×</button>
+        </div>
+
+        <!-- Template List Section -->
+        <div class="template-list-section">
+          <h3 class="template-list-section-title">Template Tersedia</h3>
+          <div id="templateList" class="template-list" aria-live="polite"></div>
+        </div>
+
+        <!-- Toolbar Section -->
+        <div class="template-toolbar-section">
+          <div class="template-toolbar">
+            <button class="secondary-btn" type="button" onclick="startNewTemplate()" aria-label="Buat template baru">+ Baru</button>
+            <button class="secondary-btn" type="button" onclick="exportTemplates()" aria-label="Export semua template ke JSON">⬆ Export</button>
+            <label class="secondary-btn template-import-label" aria-label="Import template dari file JSON">
+              ⬇ Import
+              <input id="importTemplateFile" type="file" accept=".json" onchange="importTemplates(this)" aria-label="Pilih file JSON untuk import" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Form Body -->
+        <div class="template-form-body">
+          <div class="settings-section">
+            <h3 class="settings-section-title">Detail Template</h3>
+            <div class="template-form-fields">
+              <div class="settings-field">
+                <label for="templateName">Nama Template</label>
+                <input id="templateName" name="templateName" type="text" placeholder="Contoh: Outlet Pusat" required />
+              </div>
+              <div class="settings-field">
+                <label for="templateOutletName">Nama Outlet</label>
+                <input id="templateOutletName" name="outletName" type="text" placeholder="Contoh: Geprekin S Parman, Ngawi" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3 class="settings-section-title">Target Penjualan</h3>
+            <div class="template-form-fields">
+              <div class="settings-field">
+                <label for="templateEstimatedMonthlySales">Estimasi Sales Bulanan</label>
+                <input
+                  id="templateEstimatedMonthlySales"
+                  name="estimatedMonthlySales"
+                  type="text"
+                  inputmode="numeric"
+                  placeholder="0"
+                  oninput="formatTemplateNumber(this)"
+                />
+              </div>
+              <div class="settings-field">
+                <label for="templateDailySalesTarget">Target Sales Harian</label>
+                <input
+                  id="templateDailySalesTarget"
+                  name="dailySalesTarget"
+                  type="text"
+                  inputmode="numeric"
+                  placeholder="0"
+                  oninput="formatTemplateNumber(this)"
+                />
+              </div>
+              <div class="settings-field">
+                <label for="templateMonthlySalesTarget">Target Sales Bulanan</label>
+                <input
+                  id="templateMonthlySalesTarget"
+                  name="monthlySalesTarget"
+                  type="text"
+                  inputmode="numeric"
+                  placeholder="0"
+                  oninput="formatTemplateNumber(this)"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-section">
+            <h3 class="settings-section-title">Tim Outlet</h3>
+            <div class="template-form-fields">
+              <div class="settings-field">
+                <label for="templatePermanentEmployees">Daftar Karyawan Tetap</label>
+                <textarea
+                  id="templatePermanentEmployees"
+                  name="permanentEmployees"
+                  rows="5"
+                  placeholder="Satu nama per baris&#10;Contoh:&#10;Esa&#10;Fikri"
+                  required
+                ></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="template-footer">
+          <div class="settings-actions">
+            <button class="template-actions-edit secondary-btn" type="button" onclick="unlockTemplateForm()" hidden>Edit Template</button>
+            <button class="template-actions-save" type="submit">Simpan Template</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <script type="module" src="home.js"></script>
+  </body>
+</html>
