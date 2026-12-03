@@ -26,7 +26,6 @@ function getFormData() {
   return {
     name: form.elements.templateName.value.trim(),
     outletName: form.elements.outletName.value.trim(),
-    estimatedMonthlySales: parseNumber(form.elements.estimatedMonthlySales.value),
     dailySalesTarget: parseNumber(form.elements.dailySalesTarget.value),
     monthlySalesTarget: parseNumber(form.elements.monthlySalesTarget.value),
     permanentEmployees: form.elements.permanentEmployees.value.split("\n").map((name) => name.trim()).filter(Boolean),
@@ -79,7 +78,6 @@ function fillForm(template, isNew = false) {
   form.elements.templateId.value = isNew ? "" : source.id || "";
   form.elements.templateName.value = isNew ? "" : source.name || "";
   form.elements.outletName.value = source.outletName || "";
-  form.elements.estimatedMonthlySales.value = format(source.estimatedMonthlySales || 0);
   form.elements.dailySalesTarget.value = format(source.dailySalesTarget || 0);
   form.elements.monthlySalesTarget.value = format(source.monthlySalesTarget || 0);
   form.elements.permanentEmployees.value = (source.permanentEmployees || []).join("\n");
@@ -115,7 +113,6 @@ function createTemplateCard(template) {
   [
     ["Karyawan", `${template.permanentEmployees.length} orang`],
     ["Target/bulan", format(template.monthlySalesTarget)],
-    ["Estimasi/bulan", format(template.estimatedMonthlySales)],
   ].forEach(([label, value]) => {
     const item = document.createElement("div");
     const key = document.createElement("dt");

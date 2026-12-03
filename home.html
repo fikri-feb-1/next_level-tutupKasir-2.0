@@ -163,6 +163,29 @@
         </div>
       </div>
 
+      <!-- Menu Baru -->
+      <div class="card">
+        <h2>🍗 Menu Baru</h2>
+        <div class="waste-grid">
+          <div class="waste-item">
+            <label class="sub-label">Gangnam Jumbo</label>
+            <input type="text" id="gangnamJumbo" placeholder="0" class="waste-input" oninput="formatNumberInput(this)" />
+          </div>
+          <div class="waste-item">
+            <label class="sub-label">Gangnam Hemat</label>
+            <input type="text" id="gangnamHemat" placeholder="0" class="waste-input" oninput="formatNumberInput(this)" />
+          </div>
+          <div class="waste-item">
+            <label class="sub-label">Gangnam Double</label>
+            <input type="text" id="gangnamDouble" placeholder="0" class="waste-input" oninput="formatNumberInput(this)" />
+          </div>
+          <div class="waste-item">
+            <label class="sub-label">Extra Gangnam</label>
+            <input type="text" id="extraGangnam" placeholder="0" class="waste-input" oninput="formatNumberInput(this)" />
+          </div>
+        </div>
+      </div>
+
       <!-- ACTION BUTTONS -->
       <button class="generate-btn" onclick="generate()">📄 Generate Laporan</button>
 
@@ -204,10 +227,6 @@
           <div class="settings-section">
             <h3 class="settings-section-title">Target Penjualan</h3>
             <div class="settings-fields">
-              <div class="settings-field">
-                <label for="configEstimatedMonthlySales">Estimasi Sales Bulanan</label>
-                <input id="configEstimatedMonthlySales" name="estimatedMonthlySales" type="text" inputmode="numeric" placeholder="0" oninput="formatOutletConfigNumber(this)" />
-              </div>
               <div class="settings-field">
                 <label for="configDailySalesTarget">Target Sales Harian</label>
                 <input id="configDailySalesTarget" name="dailySalesTarget" type="text" inputmode="numeric" placeholder="0" oninput="formatOutletConfigNumber(this)" />
@@ -303,17 +322,6 @@
           <div class="settings-section">
             <h3 class="settings-section-title">Target Penjualan</h3>
             <div class="template-form-fields">
-              <div class="settings-field">
-                <label for="templateEstimatedMonthlySales">Estimasi Sales Bulanan</label>
-                <input
-                  id="templateEstimatedMonthlySales"
-                  name="estimatedMonthlySales"
-                  type="text"
-                  inputmode="numeric"
-                  placeholder="0"
-                  oninput="formatTemplateNumber(this)"
-                />
-              </div>
               <div class="settings-field">
                 <label for="templateDailySalesTarget">Target Sales Harian</label>
                 <input

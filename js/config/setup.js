@@ -27,7 +27,6 @@ function fillSettingsForm(config) {
   if (!form) return;
 
   form.elements.outletName.value = config.outletName;
-  form.elements.estimatedMonthlySales.value = format(config.estimatedMonthlySales);
   form.elements.dailySalesTarget.value = format(config.dailySalesTarget);
   form.elements.monthlySalesTarget.value = format(config.monthlySalesTarget);
   form.elements.permanentEmployees.value = config.permanentEmployees.join("\n");
@@ -71,7 +70,6 @@ export function saveOutletSettings(event) {
   const activeEmployees = [...document.querySelectorAll("#karyawanContainer input:checked")].map((input) => input.value);
   saveOutletConfig({
     outletName: form.elements.outletName.value,
-    estimatedMonthlySales: getConfigNumberValue("configEstimatedMonthlySales"),
     dailySalesTarget: getConfigNumberValue("configDailySalesTarget"),
     monthlySalesTarget: getConfigNumberValue("configMonthlySalesTarget"),
     permanentEmployees: employees,

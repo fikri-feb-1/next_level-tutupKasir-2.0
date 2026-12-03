@@ -19,6 +19,12 @@ export function generate() {
   const avgOmset = Math.round(totalSalesBaru / tanggal);
   const avgCU = (totalCUBaru / tanggal).toFixed(2);
   const avgHarian = Math.round(salesHariIni / (cuHariIni || 1));
+  
+  // Hitung jumlah hari dalam bulan secara dinamis
+  const totalHariDalamBulan = new Date(tahun, bulan, 0).getDate();
+  
+  // Estimasi Sales Bulanan = AVG Omset × Total Hari dalam Bulan
+  const estimatedMonthlySales = avgOmset * totalHariDalamBulan;
   const timBertugas = getActiveKaryawan();
   const timText = timBertugas.length
     ? timBertugas.map((nama, index) => `${index + 1}. ${nama}`).join("\n")
@@ -29,36 +35,43 @@ export function generate() {
     qpon: getValue("qpon"), tiktok: getValue("Tt"), shopeefood: getValue("sf"),
     wasteCB: getNumberValue("wasteCB"), wasteCK: getNumberValue("wasteCK"),
     leMineral: getNumberValue("leMineral"), tehPucuk: getNumberValue("tehPucuk"),
+    gangnamJumbo: getNumberValue("gangnamJumbo"), gangnamHemat: getNumberValue("gangnamHemat"),
+    gangnamDouble: getNumberValue("gangnamDouble"), extraGangnam: getNumberValue("extraGangnam"),
   };
 
   document.getElementById("result").value = `
-_*🪽🐣TUTUP KASIR ${outletConfig.outletName}🐥🪽*_
+_*🐦‍🔥TUTUP KASIR ${outletConfig.outletName}🐦‍🔥*_
 
 *Laporan Sales ${outletConfig.outletName}*
 *${tanggal}/${bulan}/${tahun}*
 ______________________
- *Laporan Sales Bulanan*
-
-• Estimasi Sales Bulanan: ${format(outletConfig.estimatedMonthlySales)}
-• Target Sales Harian: ${format(outletConfig.dailySalesTarget)}
 ______________________
 
+ *Laporan Sales Bulanan*
+
+• Estimasi Sales Bulanan: ${format(estimatedMonthlySales)}
+• Target Sales Harian: ${format(outletConfig.dailySalesTarget)}
+______________________
+______________________
 *• Target Sales Bulanan:  Rp${format(outletConfig.monthlySalesTarget)}*
 *• Total Sales Bulanan : ${format(totalSalesBaru)}*
 *• Avg Omset : ${format(avgOmset)}*
 *• Total CU : ${format(totalCUBaru)}*
 *• Avg CU : ${avgCU}*
 ______________________
+______________________
 *Laporan Harian:*
 *Sales  : ${format(salesHariIni)}*
 *CU     : ${cuHariIni}*
 *AVG    : ${format(avgHarian)}*
 ______________________
+______________________
 *MENU BARU*
-- Gangnam Jumbo : 13
-- Gangnam Hemat : 5
-- Gangnam double :
-- Extra Gangnam : 8
+- Gangnam Jumbo : ${values.gangnamJumbo}
+- Gangnam Hemat : ${values.gangnamHemat}
+- Gangnam double : ${values.gangnamDouble}
+- Extra Gangnam : ${values.extraGangnam}
+______________________
 ______________________
 *E-commerce :*
 *Go-Food : ${format(values.gofood)}*
@@ -67,16 +80,18 @@ ______________________
 *Qpon: ${format(values.qpon)}*
 *Tiktok shop: ${format(values.tiktok)}*
 *Shopeefood: ${format(values.shopeefood)}*
-_______________________
-
+______________________
+______________________
 *_Pengeluaran_ :*
 ${pengeluaranData.text || "- Tidak ada pengeluaran -"}
 *Total: ${format(pengeluaranData.total)}*
-_______________________
+______________________
+______________________
 *Ayam Waste*
 *CB: ${values.wasteCB}*
 *CK: ${values.wasteCK}*
-________________________
+______________________
+______________________
 
 *Le mineral*
 *Terjual : ${values.leMineral}*
